@@ -9,7 +9,7 @@ How Veronica reaches a modder's machine and stays current: the release, the Laun
 - Three assets: the Launcher exe, a zip with the plugin, the runtime, the skills and the wiki, and the third-party notices. The zip versions as one unit, so the plugin-runtime protocol needs no version check.
 - The notices cover what the exe and the zip ship, so they stay standalone beside them on the release page and the Launcher does not download them. `Build/THIRD-PARTY-NOTICES.txt` changes with every added or bumped dependency.
 - `WebQwen.exe` is a framework-dependent single-file publish with `wq.dll` and `webgpu_dawn.dll` beside it: packed inside, .NET would extract them to `%TEMP%` on the first start of every version.
-- `dxcompiler.dll` and `dxil.dll` are not shipped. The plugin copies them from the Editor's folder beside `WebQwen.exe` before starting it, when missing or older.
+- `dxcompiler.dll` and `dxil.dll` ship beside `WebQwen.exe`, the pinned DXC release the development builds use. The DXC the Editor carries is too old for Windows 11 (`WebQwen.md`).
 - Model files are not in the release; they come from Hugging Face.
 - `Build/Publish.ps1` builds the assets; it creates no release. Releases are unsigned (`Docs/TODOs/CodeSigning.md`).
 

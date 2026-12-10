@@ -18,7 +18,6 @@
   <ItemGroup>
     <None Include="..\WebQwen.Native\Engine\manifest.json" Link="manifest.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(NativeBinDir)wq.dll;$(NativeBinDir)webgpu_dawn.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
-    <!-- Dev and test runs only: the product takes these from the Editor. -->
     <None Include="$(DepsDir)dxc\bin\x64\dxcompiler.dll;$(DepsDir)dxc\bin\x64\dxil.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
 

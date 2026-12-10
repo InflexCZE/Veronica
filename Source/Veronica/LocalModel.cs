@@ -22,7 +22,6 @@ internal static class LocalModel
             unavailable = "No local model is chosen. Choose one in Veronica.exe, then restart the Editor.";
             return null;
         }
-        Install.CopyShaderCompiler();
         string modelId = chosen ?? DevelopmentModelId;
         int contextSize = WebQwenLaunch.ContextWindowSizeFrom(Install.Settings.Get(Settings.VERONICA_CONTEXT_SIZE), out string? problem);
         if (problem != null)

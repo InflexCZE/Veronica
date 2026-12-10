@@ -42,7 +42,7 @@ Invoke-Checked 'WebQwen publish' {
     & $msbuild (Join-Path $root 'Source\WebQwen\WebQwen.csproj') -restore -t:Publish @common '-p:Platform=x64' `
         '-p:RuntimeIdentifier=win-x64' '-p:SelfContained=false' '-p:PublishSingleFile=true' "-p:PublishDir=$webqwen\"
 }
-foreach ($name in 'WebQwen.exe', 'wq.dll', 'webgpu_dawn.dll', 'manifest.json') {
+foreach ($name in 'WebQwen.exe', 'wq.dll', 'webgpu_dawn.dll', 'dxcompiler.dll', 'dxil.dll', 'manifest.json') {
     Copy-Item (Join-Path $webqwen $name) $runtime
 }
 

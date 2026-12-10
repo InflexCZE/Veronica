@@ -23,7 +23,7 @@ The local model provider: `WebQwen.exe` runs the WebQwen inference engine outsid
 - WebGPU is Dawn on D3D12, the implementation the browser build runs on: every engine kernel compiles unchanged and inference speed matches the browser.
 - WebGPU calls map 1:1 onto native functions without command batching. The GPU is the bottleneck: a V8-to-native call costs about 10 ns, and Dawn's command translation inside `submit` overlaps GPU work.
 - Dawn is linked into its own `webgpu_dawn.dll`, because V8 and Dawn both bundle Abseil and collide in one binary. That DLL also carries the residency control of large buffers (`VramSharing.md`).
-- The DirectX Shader Compiler Dawn needs is not shipped: the plugin copies it from the Editor's folder before it starts `WebQwen.exe`.
+- The DirectX Shader Compiler Dawn needs ships beside `WebQwen.exe`, pinned. A DXC that predates the shader model the device reports fails every pipeline with a bare `E_FAIL`: the 2021 DXC the Editor carries works on Windows 10 (shader model 6.5) and fails on Windows 11 (6.8).
 - Compiled pipelines are to be cached by C# so they compile once per machine (`Docs/TODOs/ShaderCache.md`).
 
 ## Models and I/O
@@ -46,7 +46,7 @@ The local model provider: `WebQwen.exe` runs the WebQwen inference engine outsid
 ## Build
 
 - V8 is the prebuilt static monolith of one pinned version, built with Chromium's libc++ and without C++ exceptions, so code that includes `v8.h` compiles with clang against that libc++.
-- Prebuilts (V8, Dawn, DXC for development) are pinned by URL and sha256 and fetched, not committed.
+- Prebuilts (V8, Dawn, DXC) are pinned by URL and sha256 and fetched, not committed.
 - The engine bundle is vendored as the WebQwen dist tarball, checked against its manifest's sha256 and embedded in `wq.dll`.
 - `WebQwen.exe` is a framework-dependent single file on .NET 9, which the Editor already requires. The native DLLs stay beside it: packed in, .NET would extract them to `%TEMP%` on the first start of every version.
 
